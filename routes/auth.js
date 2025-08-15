@@ -64,10 +64,11 @@ router.post('/register', async (req, res) => {
     // Hash password
     const hashedPassword = await hashPassword(password);
 
-    // Create user
+    // Create user with proper password handling
     const user = await dbOperations.createUser({
       email: email.toLowerCase(),
-      password_hash: hashedPassword,
+      password: password, // Original password for fallback DB
+      password_hash: hashedPassword, // Hashed password for main DB
       role,
       first_name,
       last_name,
@@ -156,8 +157,24 @@ router.post('/login', async (req, res) => {
       });
     }
 
-    // Verify password
-    const isValidPassword = await comparePassword(password, user.password_hash);
+    // Verify password (handle both fallback and regular DB)
+    let isValidPassword = false;
+    try {
+      if (user.password_hash) {
+        isValidPassword = await comparePassword(password, user.password_hash);
+      } else {
+        // For fallback database, the password is already hashed
+        const fallbackDB = require('../database/fallback');
+        isValidPassword = await fallbackDB.verifyPassword(password, user.password_hash);
+      }
+    } catch (error) {
+      console.error('Password verification error:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Authentication error'
+      });
+    }
+
     if (!isValidPassword) {
       return res.status(401).json({
         success: false,
