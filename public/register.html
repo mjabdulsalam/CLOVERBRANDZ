@@ -412,16 +412,27 @@
                     credentials: 'include',
                     body: JSON.stringify(data)
                 });
-                
+
                 console.log('Response status:', response.status);
-                
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
                 let result;
                 try {
-                    result = await response.json();
+                    const responseText = await response.text();
+                    console.log('Raw response:', responseText);
+
+                    if (!responseText.trim()) {
+                        throw new Error('Empty response from server');
+                    }
+
+                    result = JSON.parse(responseText);
                     console.log('Response data:', result);
                 } catch (jsonError) {
                     console.error('JSON parsing error:', jsonError);
-                    throw new Error('Invalid response from server');
+                    throw new Error('Server returned invalid response format');
                 }
                 
                 if (result.success) {
@@ -444,7 +455,17 @@
                 }
             } catch (error) {
                 console.error('Registration error:', error);
-                errorMessage.textContent = 'Registration failed: ' + error.message;
+                let errorText = 'Registration failed';
+
+                if (error.message.includes('HTTP')) {
+                    errorText = 'Server error: ' + error.message;
+                } else if (error.message.includes('fetch')) {
+                    errorText = 'Network error: Please check your connection';
+                } else {
+                    errorText = 'Registration failed: ' + error.message;
+                }
+
+                errorMessage.textContent = errorText;
                 errorMessage.style.display = 'block';
             } finally {
                 // Re-enable form
