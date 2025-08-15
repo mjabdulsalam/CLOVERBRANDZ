@@ -1163,8 +1163,69 @@
             }
         }
 
+        // Load orders for brand owner
+        async function loadOrders() {
+            if (currentUser && currentUser.role === 'brand_owner') {
+                // Mock orders for MVP
+                const mockOrders = [
+                    {
+                        id: 'CBZ_001',
+                        customer: 'Sarah Johnson',
+                        products: 'Sample Product (1x)',
+                        amount: '₦5,250',
+                        status: 'pending'
+                    },
+                    {
+                        id: 'CBZ_002',
+                        customer: 'Michael Brown',
+                        products: 'Sample Product (2x)',
+                        amount: '₦10,500',
+                        status: 'completed'
+                    }
+                ];
+
+                updateOrdersTable(mockOrders);
+            }
+        }
+
+        function updateOrdersTable(orders) {
+            // Update existing orders table with real data
+            console.log('Orders loaded:', orders);
+        }
+
+        async function requestPayout() {
+            try {
+                const amount = prompt('Enter payout amount (NGN):');
+                if (!amount) return;
+
+                const response = await fetch('/api/payments/payout', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        amount: parseFloat(amount),
+                        currency: 'NGN'
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert(result.message);
+                } else {
+                    alert('Payout request failed: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Payout error:', error);
+                alert('Payout request failed');
+            }
+        }
+
         // Initialize page
         checkAuth();
+        loadOrders();
     </script>
 </body>
 </html>
