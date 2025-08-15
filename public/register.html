@@ -167,10 +167,30 @@
             display: none;
         }
 
+        .success-message {
+            background: rgba(74, 222, 128, 0.2);
+            border: 1px solid rgba(74, 222, 128, 0.5);
+            color: #bbf7d0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
         .loading {
             display: none;
             text-align: center;
             margin-top: 10px;
+        }
+
+        .development-notice {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            color: #bfdbfe;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
         }
 
         @media (max-width: 768px) {
@@ -192,7 +212,12 @@
             <span class="role-indicator" id="roleIndicator">Create Account</span>
         </div>
 
+        <div class="development-notice">
+            <strong>Development Mode:</strong> Using in-memory database. Demo accounts: demo@cloverbrandz.com / buyer@cloverbrandz.com (password: demo123)
+        </div>
+
         <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
 
         <form id="registerForm">
             <div class="form-row">
@@ -319,23 +344,30 @@
             roleIndicator.textContent = '🛍️ Customer Registration';
         }
 
-        // Form submission
+        // Form submission with better error handling
         document.getElementById('registerForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             
             const submitButton = document.getElementById('submitButton');
             const loading = document.getElementById('loading');
             const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Clear previous messages
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
             
             // Disable form
             submitButton.disabled = true;
+            submitButton.textContent = 'Creating Account...';
             loading.style.display = 'block';
-            errorMessage.style.display = 'none';
             
             // Collect form data
             const formData = new FormData(this);
             const data = Object.fromEntries(formData);
             data.role = userType;
+            
+            console.log('Submitting registration data:', data);
             
             try {
                 const response = await fetch('/api/auth/register', {
@@ -343,27 +375,47 @@
                     headers: {
                         'Content-Type': 'application/json',
                     },
+                    credentials: 'include',
                     body: JSON.stringify(data)
                 });
                 
-                const result = await response.json();
+                console.log('Response status:', response.status);
+                
+                let result;
+                try {
+                    result = await response.json();
+                    console.log('Response data:', result);
+                } catch (jsonError) {
+                    console.error('JSON parsing error:', jsonError);
+                    throw new Error('Invalid response from server');
+                }
                 
                 if (result.success) {
                     // Registration successful
-                    alert('Registration successful! Redirecting to dashboard...');
-                    window.location.href = '/dashboard';
+                    successMessage.textContent = result.message;
+                    successMessage.style.display = 'block';
+                    
+                    // Redirect after short delay
+                    setTimeout(() => {
+                        if (userType === 'buyer') {
+                            window.location.href = '/mall';
+                        } else {
+                            window.location.href = '/dashboard';
+                        }
+                    }, 1500);
                 } else {
                     // Show error
-                    errorMessage.textContent = result.message;
+                    errorMessage.textContent = result.message || 'Registration failed';
                     errorMessage.style.display = 'block';
                 }
             } catch (error) {
                 console.error('Registration error:', error);
-                errorMessage.textContent = 'Registration failed. Please try again.';
+                errorMessage.textContent = 'Registration failed: ' + error.message;
                 errorMessage.style.display = 'block';
             } finally {
                 // Re-enable form
                 submitButton.disabled = false;
+                submitButton.textContent = 'Create Account';
                 loading.style.display = 'none';
             }
         });
@@ -386,6 +438,9 @@
                 this.style.borderColor = 'rgba(255, 255, 255, 0.3)';
             }
         });
+
+        // Auto-focus on first field
+        document.getElementById('firstName').focus();
     </script>
 </body>
 </html>
