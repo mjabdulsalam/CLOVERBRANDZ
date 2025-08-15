@@ -83,7 +83,11 @@ const dbOperations = {
   // User operations
   async createUser(userData) {
     if (usingFallback || !dbConnected) {
-      return await fallbackDB.createUser(userData);
+      // For fallback DB, pass the original password
+      return await fallbackDB.createUser({
+        ...userData,
+        password: userData.password || userData.password_hash
+      });
     }
     
     try {
@@ -96,7 +100,11 @@ const dbOperations = {
     } catch (error) {
       console.log('Falling back to in-memory storage for user creation');
       usingFallback = true;
-      return await fallbackDB.createUser(userData);
+      // For fallback DB, pass the original password
+      return await fallbackDB.createUser({
+        ...userData,
+        password: userData.password || userData.password_hash
+      });
     }
   },
 
