@@ -710,9 +710,46 @@
         </main>
     </div>
 
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <div class="cart-title">
+                Shopping Cart
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+        </div>
+
+        <div class="cart-content">
+            <div id="cartItems">
+                <div class="empty-state">
+                    <h3>Your cart is empty</h3>
+                    <p>Add some products to get started</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-summary" id="cartSummary" style="display: none;">
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="cartSubtotal">₦0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Platform Fee (5%):</span>
+                <span id="cartFee">₦0.00</span>
+            </div>
+            <div class="summary-row summary-total">
+                <span>Total:</span>
+                <span id="cartTotal">₦0.00</span>
+            </div>
+            <button class="checkout-button" onclick="proceedToCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
     <script>
         let allBrands = [];
         let filteredBrands = [];
+        let cart = JSON.parse(localStorage.getItem('cloverbrandz_cart')) || [];
 
         // Sample brand data (this would come from your API)
         const sampleBrands = [
@@ -756,6 +793,119 @@
                 highlights: ["Eco-Friendly", "Wireless Charging", "Unique Designs"]
             }
         ];
+
+        // Cart Management
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartSummary = document.getElementById('cartSummary');
+
+            cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-state">
+                        <h3>Your cart is empty</h3>
+                        <p>Add some products to get started</p>
+                    </div>
+                `;
+                cartSummary.style.display = 'none';
+                return;
+            }
+
+            const cartHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <div class="cart-item-image">${item.name.charAt(0)}</div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-brand">${item.brand_name}</div>
+                        <div class="cart-item-controls">
+                            <div class="quantity-control">
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            </div>
+                            <div class="cart-item-price">₦${(item.price * item.quantity).toLocaleString()}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            cartItems.innerHTML = cartHTML;
+
+            // Calculate totals
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const platformFee = subtotal * 0.05;
+            const total = subtotal + platformFee;
+
+            document.getElementById('cartSubtotal').textContent = `₦${subtotal.toLocaleString()}`;
+            document.getElementById('cartFee').textContent = `₦${platformFee.toLocaleString()}`;
+            document.getElementById('cartTotal').textContent = `₦${total.toLocaleString()}`;
+
+            cartSummary.style.display = 'block';
+        }
+
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartOverlay = document.getElementById('cartOverlay');
+
+            cartSidebar.classList.toggle('open');
+            cartOverlay.classList.toggle('open');
+        }
+
+        function addSampleProduct(brandId, brandName) {
+            // Sample product for MVP
+            const sampleProduct = {
+                id: `sample_${brandId}`,
+                name: 'Sample Product',
+                brand_id: brandId,
+                brand_name: brandName,
+                price: 5000,
+                quantity: 1
+            };
+
+            // Check if item already exists
+            const existingIndex = cart.findIndex(item => item.id === sampleProduct.id);
+
+            if (existingIndex > -1) {
+                cart[existingIndex].quantity += 1;
+            } else {
+                cart.push(sampleProduct);
+            }
+
+            localStorage.setItem('cloverbrandz_cart', JSON.stringify(cart));
+            updateCartDisplay();
+
+            // Show success message
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = 'Added!';
+            button.style.background = '#10b981';
+
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.background = '';
+            }, 1000);
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+
+            localStorage.setItem('cloverbrandz_cart', JSON.stringify(cart));
+            updateCartDisplay();
+        }
+
+        function proceedToCheckout() {
+            if (cart.length === 0) return;
+
+            // Store cart data and redirect to checkout
+            localStorage.setItem('checkout_cart', JSON.stringify(cart));
+            window.location.href = '/checkout';
+        }
 
         // Check authentication
         async function checkAuth() {
@@ -911,6 +1061,7 @@
         // Initialize page
         checkAuth();
         loadBrands();
+        updateCartDisplay();
     </script>
 </body>
 </html>
