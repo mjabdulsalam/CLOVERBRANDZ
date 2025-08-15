@@ -21,6 +21,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // API Routes
 app.use('/api/auth', require('./routes/auth'));
+app.use('/api/debug', require('./routes/debug'));
 
 // Serve main application pages
 app.get('/', (req, res) => {
