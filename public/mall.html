@@ -19,10 +19,10 @@
         }
 
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 50%, #1a365d 100%);
             color: white;
             padding: 20px 0;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
         }
 
         .header-container {
@@ -34,13 +34,25 @@
             align-items: center;
         }
 
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-symbol {
+            font-size: 1.5rem;
+            color: #f59e0b;
+        }
+
         .logo {
             font-size: 2rem;
             font-weight: bold;
-            background: linear-gradient(45deg, #fff, #f093fb);
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
         }
 
         .user-menu {
@@ -146,7 +158,7 @@
             font-size: 2.5rem;
             font-weight: bold;
             margin-bottom: 10px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, #1e3a5f, #f59e0b);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -178,8 +190,8 @@
 
         .search-bar:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
         }
 
         .brands-grid {
@@ -214,7 +226,7 @@
             width: 60px;
             height: 60px;
             border-radius: 12px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, #1e3a5f, #f59e0b);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -293,19 +305,21 @@
 
         .view-brand-button {
             flex: 1;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
+            background: linear-gradient(135deg, #f59e0b, #eab308);
+            color: #1e3a5f;
             border: none;
             padding: 12px 20px;
             border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
         }
 
         .view-brand-button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+            background: linear-gradient(135deg, #eab308, #d97706);
         }
 
         .favorite-button {
@@ -382,7 +396,10 @@
 <body>
     <header class="header">
         <div class="header-container">
-            <h1 class="logo">CLOVERBRANDZ</h1>
+            <div class="logo-container">
+                <span class="logo-symbol">🦅</span>
+                <h1 class="logo">CLOVERBRANDZ</h1>
+            </div>
             <div class="user-menu">
                 <div class="user-info">
                     <span>Welcome, <span id="userName">Guest</span></span>
