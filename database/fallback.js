@@ -12,7 +12,8 @@ let brandIdCounter = 1;
 class FallbackDB {
   // User operations
   async createUser(userData) {
-    const hashedPassword = await bcrypt.hash(userData.password, 12);
+    // Handle both password and password_hash for compatibility
+    const hashedPassword = userData.password_hash || await bcrypt.hash(userData.password, 12);
     const user = {
       id: userIdCounter++,
       email: userData.email.toLowerCase(),
@@ -38,6 +39,10 @@ class FallbackDB {
       }
     }
     return null;
+  }
+
+  async verifyPassword(password, hash) {
+    return await bcrypt.compare(password, hash);
   }
 
   async findUserById(id) {
