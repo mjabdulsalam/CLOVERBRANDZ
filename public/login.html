@@ -289,8 +289,28 @@
                     credentials: 'include',
                     body: JSON.stringify(data)
                 });
-                
-                const result = await response.json();
+
+                console.log('Login response status:', response.status);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                let result;
+                try {
+                    const responseText = await response.text();
+                    console.log('Raw login response:', responseText);
+
+                    if (!responseText.trim()) {
+                        throw new Error('Empty response from server');
+                    }
+
+                    result = JSON.parse(responseText);
+                    console.log('Login response data:', result);
+                } catch (jsonError) {
+                    console.error('JSON parsing error:', jsonError);
+                    throw new Error('Server returned invalid response format');
+                }
                 
                 if (result.success) {
                     // Login successful
@@ -312,7 +332,17 @@
                 }
             } catch (error) {
                 console.error('Login error:', error);
-                errorMessage.textContent = 'Login failed. Please try again.';
+                let errorText = 'Login failed';
+
+                if (error.message.includes('HTTP')) {
+                    errorText = 'Server error: ' + error.message;
+                } else if (error.message.includes('fetch')) {
+                    errorText = 'Network error: Please check your connection';
+                } else {
+                    errorText = 'Login failed: ' + error.message;
+                }
+
+                errorMessage.textContent = errorText;
                 errorMessage.style.display = 'block';
             } finally {
                 // Re-enable form
