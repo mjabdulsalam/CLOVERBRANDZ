@@ -42,7 +42,11 @@ app.get('/dashboard', (req, res) => {
 });
 
 app.get('/mall', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'mall.html'));
+    res.sendFile(path.join(__dirname, 'public', 'mall.html'));
+});
+
+app.get('/checkout', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'checkout.html'));
 });
 
 // Error handling middleware
