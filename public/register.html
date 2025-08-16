@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - CLOVERBRANDZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2434 0%, #1a3a4f 50%, #0d1f2e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .register-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(239, 186, 98, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .logo-symbol {
+            font-size: 2rem;
+            color: #efba62;
+        }
+
+        .logo {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .role-indicator {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(239, 186, 98, 0.2);
+            border: 1px solid rgba(239, 186, 98, 0.3);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            color: #efba62;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #efba62;
+            box-shadow: 0 0 0 3px rgba(239, 186, 98, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        select option {
+            background: #764ba2;
+            color: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .brand-fields {
+            display: none;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .brand-fields.show {
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #efba62;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .submit-button {
+            font-family: 'Cinzel Decorative', serif;
+            width: 100%;
+            background: linear-gradient(135deg, #efba62, #e09e45);
+            color: #0f2434;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(239, 186, 98, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .submit-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(239, 186, 98, 0.4);
+            background: linear-gradient(135deg, #e09e45, #d18a28);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 30px;
+            opacity: 0.8;
+        }
+
+        .login-link a {
+            color: #efba62;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: #e09e45;
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            color: #fecaca;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message {
+            background: rgba(74, 222, 128, 0.2);
+            border: 1px solid rgba(74, 222, 128, 0.5);
+            color: #bbf7d0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .development-notice {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            color: #bfdbfe;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .register-container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="header">
+            <div class="logo-container">
+                <span class="logo-symbol">🦅</span>
+                <h1 class="logo">CLOVERBRANDZ</h1>
+            </div>
+            <span class="role-indicator" id="roleIndicator">Create Account</span>
+        </div>
+
+        <div class="development-notice">
+            <strong>Development Mode:</strong> Using in-memory database. Demo accounts: demo@cloverbrandz.com / buyer@cloverbrandz.com (password: demo123)
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
+
+        <form id="registerForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name *</label>
+                    <input type="text" id="firstName" name="first_name" placeholder="Enter your first name" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name *</label>
+                    <input type="text" id="lastName" name="last_name" placeholder="Enter your last name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+234 xxx xxx xxxx">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password *</label>
+                <input type="password" id="password" name="password" placeholder="Create a strong password" required minlength="6">
+            </div>
+
+            <div class="brand-fields" id="brandFields">
+                <h3 class="section-title">📱 Brand Information</h3>
+                
+                <div class="form-group">
+                    <label for="brandName">Brand Name *</label>
+                    <input type="text" id="brandName" name="brand_name" placeholder="Enter your brand name">
+                </div>
+
+                <div class="form-group">
+                    <label for="brandBio">Brand Bio</label>
+                    <textarea id="brandBio" name="brand_bio" placeholder="Brief description of your brand..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="brandConcept">Brand Concept</label>
+                    <textarea id="brandConcept" name="brand_concept" placeholder="What's the concept behind your brand?"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="brandNiche">Brand Niche</label>
+                        <select id="brandNiche" name="brand_niche">
+                            <option value="">Select niche</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Beauty">Beauty & Cosmetics</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Home & Decor">Home & Decor</option>
+                            <option value="Food & Beverages">Food & Beverages</option>
+                            <option value="Arts & Crafts">Arts & Crafts</option>
+                            <option value="Health & Wellness">Health & Wellness</option>
+                            <option value="Sports & Fitness">Sports & Fitness</option>
+                            <option value="Education">Education</option>
+                            <option value="Baby & Kids">Baby & Kids</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="foundedYear">Founded Year</label>
+                        <input type="number" id="foundedYear" name="founded_year" placeholder="2024" min="1900" max="2024">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <select id="country" name="country">
+                            <option value="">Select country</option>
+                            <option value="Nigeria">Nigeria</option>
+                            <option value="Ghana">Ghana</option>
+                            <option value="Kenya">Kenya</option>
+                            <option value="South Africa">South Africa</option>
+                            <option value="Egypt">Egypt</option>
+                            <option value="Morocco">Morocco</option>
+                            <option value="Ethiopia">Ethiopia</option>
+                            <option value="Uganda">Uganda</option>
+                            <option value="Tanzania">Tanzania</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city" placeholder="Enter your city">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button" id="submitButton">
+                Create Account
+            </button>
+
+            <div class="loading" id="loading">
+                <p>Creating your account...</p>
+            </div>
+        </form>
+
+        <div class="login-link">
+            <p>Already have an account? <a href="/login">Sign In</a></p>
+            <p><a href="/">← Back to Home</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Get user type from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const userType = urlParams.get('type') || 'buyer';
+        
+        // Update UI based on user type
+        const roleIndicator = document.getElementById('roleIndicator');
+        const brandFields = document.getElementById('brandFields');
+        const brandNameInput = document.getElementById('brandName');
+        
+        if (userType === 'brand_owner') {
+            roleIndicator.textContent = '🏪 Brand Owner Registration';
+            brandFields.classList.add('show');
+            brandNameInput.required = true;
+        } else {
+            roleIndicator.textContent = '🛍️ Customer Registration';
+        }
+
+        // Form submission with better error handling
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitButton = document.getElementById('submitButton');
+            const loading = document.getElementById('loading');
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Clear previous messages
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            
+            // Disable form
+            submitButton.disabled = true;
+            submitButton.textContent = 'Creating Account...';
+            loading.style.display = 'block';
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            data.role = userType;
+            
+            console.log('Submitting registration data:', data);
+            
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify(data)
+                });
+
+                console.log('Response status:', response.status);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                let result;
+                try {
+                    const responseText = await response.text();
+                    console.log('Raw response:', responseText);
+
+                    if (!responseText.trim()) {
+                        throw new Error('Empty response from server');
+                    }
+
+                    result = JSON.parse(responseText);
+                    console.log('Response data:', result);
+                } catch (jsonError) {
+                    console.error('JSON parsing error:', jsonError);
+                    throw new Error('Server returned invalid response format');
+                }
+                
+                if (result.success) {
+                    // Registration successful
+                    successMessage.textContent = result.message;
+                    successMessage.style.display = 'block';
+                    
+                    // Redirect after short delay
+                    setTimeout(() => {
+                        if (userType === 'buyer') {
+                            window.location.href = '/mall';
+                        } else {
+                            window.location.href = '/dashboard';
+                        }
+                    }, 1500);
+                } else {
+                    // Show error
+                    errorMessage.textContent = result.message || 'Registration failed';
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                let errorText = 'Registration failed';
+
+                if (error.message.includes('HTTP')) {
+                    errorText = 'Server error: ' + error.message;
+                } else if (error.message.includes('fetch')) {
+                    errorText = 'Network error: Please check your connection';
+                } else {
+                    errorText = 'Registration failed: ' + error.message;
+                }
+
+                errorMessage.textContent = errorText;
+                errorMessage.style.display = 'block';
+            } finally {
+                // Re-enable form
+                submitButton.disabled = false;
+                submitButton.textContent = 'Create Account';
+                loading.style.display = 'none';
+            }
+        });
+
+        // Real-time validation
+        document.getElementById('email').addEventListener('blur', function() {
+            const email = this.value;
+            if (email && !email.includes('@')) {
+                this.style.borderColor = '#ef4444';
+            } else {
+                this.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+            }
+        });
+
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            if (password.length > 0 && password.length < 6) {
+                this.style.borderColor = '#ef4444';
+            } else {
+                this.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+            }
+        });
+
+        // Auto-focus on first field
+        document.getElementById('firstName').focus();
+    </script>
+</body>
+</html>

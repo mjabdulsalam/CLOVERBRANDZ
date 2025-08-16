@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLOVERBRANDZ Mall - Discover African Brands</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f2434 0%, #1a3a4f 50%, #0d1f2e 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-symbol {
+            font-size: 1.5rem;
+            color: #efba62;
+        }
+
+        .logo {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logout-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logout-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 30px;
+        }
+
+        .sidebar-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1e293b;
+            letter-spacing: 1px;
+        }
+
+        .filter-section {
+            margin-bottom: 25px;
+        }
+
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #374151;
+            font-size: 1rem;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            cursor: pointer;
+        }
+
+        .filter-option input[type="checkbox"] {
+            accent-color: #667eea;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #0f2434, #efba62);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .social-proof {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #0ea5e9;
+            margin-bottom: 30px;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 30px;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: #efba62;
+            box-shadow: 0 0 0 3px rgba(239, 186, 98, 0.1);
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .brand-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #f1f5f9;
+            cursor: pointer;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .brand-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0f2434, #efba62);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .brand-info h3 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #1e293b;
+            letter-spacing: 1px;
+        }
+
+        .brand-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        .brand-description {
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .brand-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .highlight-tag {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            color: #0369a1;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .brand-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .brand-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .view-brand-button {
+            font-family: 'Cinzel Decorative', serif;
+            flex: 1;
+            background: linear-gradient(135deg, #efba62, #e09e45);
+            color: #0f2434;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(239, 186, 98, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .view-brand-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 186, 98, 0.4);
+            background: linear-gradient(135deg, #e09e45, #d18a28);
+        }
+
+        .favorite-button {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .favorite-button:hover {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .testimonials {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fefce8;
+            border-radius: 12px;
+            border-left: 4px solid #eab308;
+        }
+
+        .loading-state {
+            text-align: center;
+            padding: 60px;
+            color: #6b7280;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #374151;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            background: #0f2434;
+            color: white;
+        }
+
+        .cart-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-content {
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #0f2434, #efba62);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-brand {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #d1d5db;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            color: #0f2434;
+        }
+
+        .cart-summary {
+            padding: 20px;
+            border-top: 2px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-top: 1px solid #d1d5db;
+            padding-top: 10px;
+        }
+
+        .checkout-button {
+            width: 100%;
+            background: linear-gradient(135deg, #efba62, #e09e45);
+            color: #0f2434;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Cinzel Decorative', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 186, 98, 0.4);
+        }
+
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, #efba62, #e09e45);
+            color: #0f2434;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(239, 186, 98, 0.3);
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+            
+            .brands-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .brands-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .brand-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-container">
+                <span class="logo-symbol">🦅</span>
+                <h1 class="logo">CLOVERBRANDZ</h1>
+            </div>
+            <div class="user-menu">
+            <div class="user-info">
+                <span>Welcome, <span id="userName">Guest</span></span>
+            </div>
+            <button class="logout-button" id="cartButton" onclick="toggleCart()">
+                🛒 Cart (<span id="cartCount">0</span>)
+            </button>
+            <a href="/dashboard" class="logout-button">Dashboard</a>
+            <button class="logout-button" onclick="logout()">Logout</button>
+        </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <h2 class="sidebar-title">🗂️ Filter & Sort</h2>
+            
+            <div class="filter-section">
+                <h3 class="filter-title">Category</h3>
+                <div class="filter-options" id="categoryFilters">
+                    <div class="filter-option">
+                        <input type="checkbox" id="fashion" value="Fashion">
+                        <label for="fashion">Fashion</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="beauty" value="Beauty">
+                        <label for="beauty">Beauty & Cosmetics</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="tech" value="Technology">
+                        <label for="tech">Technology</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="decor" value="Home & Decor">
+                        <label for="decor">Home & Decor</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="food" value="Food & Beverages">
+                        <label for="food">Food & Beverages</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3 class="filter-title">🌍 Country/City</h3>
+                <div class="filter-options" id="locationFilters">
+                    <div class="filter-option">
+                        <input type="checkbox" id="nigeria" value="Nigeria">
+                        <label for="nigeria">Nigeria</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="ghana" value="Ghana">
+                        <label for="ghana">Ghana</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="kenya" value="Kenya">
+                        <label for="kenya">Kenya</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="south-africa" value="South Africa">
+                        <label for="south-africa">South Africa</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3 class="filter-title">📈 Sort By</h3>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="radio" name="sort" id="newest" value="newest" checked>
+                        <label for="newest">🆕 Newly Added</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="radio" name="sort" id="bestselling" value="bestselling">
+                        <label for="bestselling">🔥 Bestselling</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="radio" name="sort" id="trending" value="trending">
+                        <label for="trending">📈 Trending</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="radio" name="sort" id="oldest" value="oldest">
+                        <label for="oldest">🗓️ Year Founded</label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <div class="page-header">
+                <h1 class="page-title">Discover African Brands</h1>
+                <p class="page-subtitle">Shop authentic products from verified African entrepreneurs</p>
+                
+                <div class="social-proof">
+                    <p><strong>💚 Loved by thousands of customers across Africa.</strong></p>
+                    <p>Join our community of supporters empowering African entrepreneurship through authentic, quality products.</p>
+                </div>
+
+                <input type="text" class="search-bar" id="searchBar" placeholder="🔍 Search brands by name, category, or products...">
+            </div>
+
+            <div id="brandsContainer">
+                <div class="loading-state">
+                    <h3>Loading amazing African brands...</h3>
+                    <p>Discovering authentic products from verified entrepreneurs</p>
+                </div>
+            </div>
+
+            <div class="testimonials">
+                <h3>✨ What our customers say:</h3>
+                <p><em>"Amazing quality products from genuine African brands. Love supporting local entrepreneurs!"</em> - Sarah M.</p>
+                <p><em>"Fast delivery, authentic products, and great customer service. Highly recommended!"</em> - James K.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <div class="cart-title">
+                Shopping Cart
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+        </div>
+
+        <div class="cart-content">
+            <div id="cartItems">
+                <div class="empty-state">
+                    <h3>Your cart is empty</h3>
+                    <p>Add some products to get started</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-summary" id="cartSummary" style="display: none;">
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="cartSubtotal">₦0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Platform Fee (5%):</span>
+                <span id="cartFee">₦0.00</span>
+            </div>
+            <div class="summary-row summary-total">
+                <span>Total:</span>
+                <span id="cartTotal">₦0.00</span>
+            </div>
+            <button class="checkout-button" onclick="proceedToCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        let allBrands = [];
+        let filteredBrands = [];
+        let cart = JSON.parse(localStorage.getItem('cloverbrandz_cart')) || [];
+
+        // Sample brand data (this would come from your API)
+        const sampleBrands = [
+            {
+                id: 1,
+                brand_name: "Ankara Couture",
+                brand_bio: "Premium African prints and contemporary fashion designs",
+                brand_niche: "Fashion",
+                country: "Nigeria",
+                city: "Lagos",
+                founded_year: 2020,
+                seller_score: 4.8,
+                total_sales: 15000,
+                product_count: 45,
+                highlights: ["Premium Quality", "Fast Shipping", "Custom Designs"]
+            },
+            {
+                id: 2,
+                brand_name: "Shea Glow Beauty",
+                brand_bio: "Natural skincare products made from African shea butter and botanicals",
+                brand_niche: "Beauty",
+                country: "Ghana",
+                city: "Accra",
+                founded_year: 2019,
+                seller_score: 4.9,
+                total_sales: 28000,
+                product_count: 32,
+                highlights: ["100% Natural", "Organic Certified", "Cruelty Free"]
+            },
+            {
+                id: 3,
+                brand_name: "Safari Tech",
+                brand_bio: "Innovative tech accessories inspired by African wildlife and culture",
+                brand_niche: "Technology",
+                country: "Kenya",
+                city: "Nairobi",
+                founded_year: 2021,
+                seller_score: 4.7,
+                total_sales: 8500,
+                product_count: 28,
+                highlights: ["Eco-Friendly", "Wireless Charging", "Unique Designs"]
+            }
+        ];
+
+        // Cart Management
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartSummary = document.getElementById('cartSummary');
+
+            cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-state">
+                        <h3>Your cart is empty</h3>
+                        <p>Add some products to get started</p>
+                    </div>
+                `;
+                cartSummary.style.display = 'none';
+                return;
+            }
+
+            const cartHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <div class="cart-item-image">${item.name.charAt(0)}</div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-brand">${item.brand_name}</div>
+                        <div class="cart-item-controls">
+                            <div class="quantity-control">
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            </div>
+                            <div class="cart-item-price">₦${(item.price * item.quantity).toLocaleString()}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            cartItems.innerHTML = cartHTML;
+
+            // Calculate totals
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const platformFee = subtotal * 0.05;
+            const total = subtotal + platformFee;
+
+            document.getElementById('cartSubtotal').textContent = `₦${subtotal.toLocaleString()}`;
+            document.getElementById('cartFee').textContent = `₦${platformFee.toLocaleString()}`;
+            document.getElementById('cartTotal').textContent = `₦${total.toLocaleString()}`;
+
+            cartSummary.style.display = 'block';
+        }
+
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartOverlay = document.getElementById('cartOverlay');
+
+            cartSidebar.classList.toggle('open');
+            cartOverlay.classList.toggle('open');
+        }
+
+        function addSampleProduct(brandId, brandName) {
+            // Sample product for MVP
+            const sampleProduct = {
+                id: `sample_${brandId}`,
+                name: 'Sample Product',
+                brand_id: brandId,
+                brand_name: brandName,
+                price: 5000,
+                quantity: 1
+            };
+
+            // Check if item already exists
+            const existingIndex = cart.findIndex(item => item.id === sampleProduct.id);
+
+            if (existingIndex > -1) {
+                cart[existingIndex].quantity += 1;
+            } else {
+                cart.push(sampleProduct);
+            }
+
+            localStorage.setItem('cloverbrandz_cart', JSON.stringify(cart));
+            updateCartDisplay();
+
+            // Show success message
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = 'Added!';
+            button.style.background = '#10b981';
+
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.background = '';
+            }, 1000);
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+
+            localStorage.setItem('cloverbrandz_cart', JSON.stringify(cart));
+            updateCartDisplay();
+        }
+
+        function proceedToCheckout() {
+            if (cart.length === 0) return;
+
+            // Store cart data and redirect to checkout
+            localStorage.setItem('checkout_cart', JSON.stringify(cart));
+            window.location.href = '/checkout';
+        }
+
+        // Check authentication
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/auth/verify', {
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    document.getElementById('userName').textContent = result.user.first_name;
+                } else {
+                    window.location.href = '/login';
+                }
+            } catch (error) {
+                window.location.href = '/login';
+            }
+        }
+
+        // Load brands (for demo, using sample data)
+        function loadBrands() {
+            allBrands = sampleBrands;
+            filteredBrands = [...allBrands];
+            renderBrands();
+        }
+
+        // Render brands grid
+        function renderBrands() {
+            const container = document.getElementById('brandsContainer');
+            
+            if (filteredBrands.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No brands found</h3>
+                        <p>Try adjusting your filters or search terms</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const brandsHTML = filteredBrands.map(brand => `
+                <div class="brand-card" onclick="viewBrand(${brand.id})">
+                    <div class="brand-header">
+                        <div class="brand-logo">
+                            ${brand.brand_name.charAt(0)}
+                        </div>
+                        <div class="brand-info">
+                            <h3>${brand.brand_name}</h3>
+                            <div class="brand-meta">
+                                <span>📍 ${brand.city}, ${brand.country}</span>
+                                <span>🗓️ Est. ${brand.founded_year}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="brand-description">${brand.brand_bio}</p>
+                    
+                    <div class="brand-highlights">
+                        ${brand.highlights.map(highlight => `
+                            <span class="highlight-tag">${highlight}</span>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="brand-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">${brand.product_count}</div>
+                            <div class="stat-label">Products</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">${brand.seller_score}</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">${(brand.total_sales / 1000).toFixed(0)}K</div>
+                            <div class="stat-label">Sales</div>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-actions">
+                        <button class="view-brand-button" onclick="viewBrand(${brand.id})">View Brand</button>
+                        <button class="add-to-cart-btn" onclick="addSampleProduct(${brand.id}, '${brand.brand_name}')">Add Sample</button>
+                        <button class="favorite-button">❤️</button>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = `<div class="brands-grid">${brandsHTML}</div>`;
+        }
+
+        // Filter and search functionality
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchBar').value.toLowerCase();
+            const selectedCategories = Array.from(document.querySelectorAll('#categoryFilters input:checked')).map(cb => cb.value);
+            const selectedLocations = Array.from(document.querySelectorAll('#locationFilters input:checked')).map(cb => cb.value);
+            const sortBy = document.querySelector('input[name="sort"]:checked').value;
+
+            filteredBrands = allBrands.filter(brand => {
+                const matchesSearch = !searchTerm || 
+                    brand.brand_name.toLowerCase().includes(searchTerm) ||
+                    brand.brand_bio.toLowerCase().includes(searchTerm) ||
+                    brand.brand_niche.toLowerCase().includes(searchTerm);
+
+                const matchesCategory = selectedCategories.length === 0 || 
+                    selectedCategories.includes(brand.brand_niche);
+
+                const matchesLocation = selectedLocations.length === 0 || 
+                    selectedLocations.includes(brand.country);
+
+                return matchesSearch && matchesCategory && matchesLocation;
+            });
+
+            // Apply sorting
+            switch (sortBy) {
+                case 'bestselling':
+                    filteredBrands.sort((a, b) => b.total_sales - a.total_sales);
+                    break;
+                case 'trending':
+                    filteredBrands.sort((a, b) => b.seller_score - a.seller_score);
+                    break;
+                case 'oldest':
+                    filteredBrands.sort((a, b) => a.founded_year - b.founded_year);
+                    break;
+                default: // newest
+                    filteredBrands.sort((a, b) => b.founded_year - a.founded_year);
+            }
+
+            renderBrands();
+        }
+
+        // Event listeners
+        document.getElementById('searchBar').addEventListener('input', applyFilters);
+        document.addEventListener('change', applyFilters);
+
+        // Brand view function
+        function viewBrand(brandId) {
+            // For now, alert. Later this would navigate to brand page
+            alert(`View brand ${brandId} - Coming soon!`);
+        }
+
+        // Logout function
+        async function logout() {
+            try {
+                await fetch('/api/auth/logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                window.location.href = '/';
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        }
+
+        // Initialize page
+        checkAuth();
+        loadBrands();
+        updateCartDisplay();
+    </script>
+</body>
+</html>
